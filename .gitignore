@@ -36,6 +36,7 @@ tokens.json
 node_modules/
 npm-debug.log*
 .yarn/
+*.tgz
 
 # ─── Python ───────────────────────────────────────────────
 __pycache__/
@@ -67,6 +68,7 @@ Thumbs.db
 *~
 
 # ─── Local data ───────────────────────────────────────────
+.local/
 *.sqlite
 *.sqlite3
 *.db

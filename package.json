@@ -1,0 +1,55 @@
+{
+  "name": "openclaw-codex-voice",
+  "version": "0.1.0",
+  "description": "Codex Realtime V3 voice provider for OpenClaw",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GoatInAHat/openclaw-codex-voice.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "openclaw.plugin.json",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.8.1"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run check:pack",
+    "check:pack": "node scripts/check-pack.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.8.1"
+  },
+  "dependencies": {
+    "libopus-wasm": "0.2.0",
+    "werift": "0.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "openclaw": "2026.8.1-beta.2",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
