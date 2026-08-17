@@ -1,0 +1,13 @@
+{
+  "id": "codex-voice",
+  "name": "Codex Realtime Voice",
+  "description": "Codex Realtime V3 voice provider backed by the Codex app-server runtime.",
+  "contracts": {
+    "realtimeVoiceProviders": ["codex"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

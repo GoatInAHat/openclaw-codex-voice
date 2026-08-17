@@ -1,7 +1,10 @@
-# <Project>
+# OpenClaw Codex Voice
 
-<One paragraph: what this project is, what the agent should treat as the source
-of truth, and what it must not touch.>
+This repository is the external Codex Realtime V3 provider for OpenClaw. Keep
+channel presentation, routing, admission, and authorization in OpenClaw. The
+existing Codex harness owns app-server startup, context, tools, and credentials;
+this plugin binds that prepared session to Codex-native transcription, turns,
+speech, and its WebRTC/Opus media transport.
 
 ## Repository layout
 
@@ -10,6 +13,9 @@ of truth, and what it must not touch.>
 | `.agents/` | Canonical shared skills, MCP definitions, and adapter scripts. |
 | `.claude/`, `.cursor/`, `.codex/`, `.gemini/`, `.github/`, `.mcp.json` | Agent adapters. Generated files must not be edited directly. |
 | `.devcontainer/` | Container definition for Codespaces and local devcontainers. |
+| `src/` | Provider registration and the bound-session façade. |
+| `test/` | Focused host-contract tests. |
+| `openclaw.plugin.json` | Declared OpenClaw provider contract. |
 
 ## Code quality
 
@@ -92,6 +98,7 @@ is using when it matters.
 Run the checks relevant to the files changed:
 
 ```bash
+pnpm check
 .agents/scripts/link-skills.sh
 .agents/scripts/sync-mcp.sh check
 .agents/scripts/check-skills.py
